@@ -16,14 +16,38 @@
         overflow-x: hidden;
       }
       
-      /* Title Styling */
+      /* Independent Absolute Headings */
       .debate-title {
+        position: absolute;
+        top: 50px;
+        left: 500px;
         color: #fefbfb;
         font-size: 50px;
         font-family: 'Georgia', serif;
         font-weight: bold;
-        margin-top: px;
-        margin-left: 500px;
+        z-index: 20;
+      }
+
+      .debate-words {
+        position: absolute;
+        top: 2700px;
+        left: 500px;
+        color: #fefbfb;
+        font-size: 50px;
+        font-family: 'Georgia', serif;
+        font-weight: bold;
+        z-index: 20;
+      }
+
+      .debate-something {
+        position: absolute;
+        top: 4650px;
+        left: 590px;
+        color: #fefbfb;
+        font-size: 50px;
+        font-family: 'Georgia', serif;
+        font-weight: bold;
+        z-index: 20;
       }
 
       /* Description Styling */
@@ -39,7 +63,7 @@
 </head>
 <body>
 
-   <!-- TOP NAVIGATION HEADER (Properly Closed) -->
+   <!-- TOP NAVIGATION HEADER -->
    <header class="top-header">
      <div class="menu-dropdown-container">
        <button class="menu-btn"><span>&#9776;</span> Menu</button>
@@ -99,151 +123,63 @@
      <span style="color: #ffffff; font-size: 20px; margin-left: 10px; font-weight: 600;">DEBATE POSTER</span>
    </header>
 
-   <!-- MAIN PAGE CONTENT (Correctly placed OUTSIDE the header) -->
-   <main class="page-content" style="position: relative; min-height: 1800px; padding-top: 65px;">
+   <!-- MAIN PAGE CONTAINER (Single unified canvas with tall min-height) -->
+   <main class="page-content" style="position: relative; min-height: 5000px; padding-top: 65px;">
 
+     <!-- Headings (Customizable via 'top' in CSS style block above) -->
      <h1 class="debate-title">REFERENCES</h1>
+     <h1 class="debate-words">Backup Designs</h1>
+     <h1 class="debate-something">Final Poster</h1>
 
-     <!-- Image 1 -->
-     <img 
-       class="zoom-img" 
-       src="Illustration 20261104 2.PNG" 
-       style="
-         position: absolute; 
-         top: 140px; 
-         left: 900px; 
-         width: 450px; 
-         height: 490px; 
-         --zoom: 1.25; 
-         z-index: 10;
-       " 
-       alt="Photo 1"
-     >
-
-     <!-- Image 2 -->
-     <img 
-       class="zoom-img" 
-       src="Illustration 20261104 10.PNG" 
-       style="
-         position: absolute; 
-         top: 1900px; 
-         left: 500px; 
-         width: 630px; 
-         height: 480px; 
-         --zoom: 1.25; 
-         z-index: 9;
-       " 
-       alt="Photo 2"
-     >
-
-     <!-- Image 3 (Make sure filename matches your exact file on disk: spaces vs hyphens) -->
-     <img 
-       class="zoom-img" 
-       src="Illustration-20261104-4.PNG" 
-       style="
-         position: absolute; 
-         top: 700px; 
-         left: 50px; 
-         width: 330px; 
-         height: 450px; 
-         --zoom: 1.25; 
-         z-index: 11;
-       " 
-       alt="Photo 3"
-     >
-
-     <img 
-       class="zoom-img" 
-       src="Illustration 20261104 3.PNG" 
-       style="
-         position: absolute; 
-         top: 250px; 
-         left: 100px; 
-         width: 350px; 
-         height: 430px; 
-         --zoom: 1.25; 
-         z-index: 12;
-       " 
-       alt="Photo 3"
-     >
-     <img 
-       class="zoom-img" 
-       src="Illustration 20261104 5.PNG" 
-       style="
-         position: absolute; 
-         top: 900px; 
-         left: 400px; 
-         width: 370px; 
-         height: 500px; 
-         --zoom: 1.25; 
-         z-index: 13;
-       " 
-       alt="Photo 3"
-     >
-
-     <img 
-       class="zoom-img" 
-       src="Illustration 20261104 11.PNG" 
-       style="
-         position: absolute; 
-         top: 1400px; 
-         left: 150px; 
-         width: 450px; 
-         height: 500px; 
-         --zoom: 1.25; 
-         z-index: 14;
-       " 
-       alt="Photo 3"
-     >
-
-     <img 
-       class="zoom-img" 
-       src="Illustration 20261104 9.PNG" 
-       style="
-         position: absolute; 
-         top: 450px; 
-         left: 550px; 
-         width: 250px; 
-         height: 350px; 
-         --zoom: 1.25; 
-         z-index: 15;
-       " 
-       alt="Photo 3"
-     >
-
-     <img 
-       class="zoom-img" 
-       src="Illustration 20261104 8.PNG" 
-       style="
-         position: absolute; 
-         top: 800px; 
-         left: 950px; 
-         width: 300px; 
-         height: 450px; 
-         --zoom: 1.25; 
-         z-index: 16;
-       " 
-       alt="Photo 3"
-     >
-
-     <img 
-       class="zoom-img" 
-       src="Illustration 20261104 6.PNG" 
-       style="
-         position: absolute; 
-         top: 1300px; 
-         left: 700px; 
-         width: 750px; 
-         height: 450px; 
-         --zoom: 1.25; 
-         z-index: 17;
-       " 
-       alt="Photo 3"
-     >
-
+     <!-- Reference Images (Absolute Positioned) -->
+     <img class="zoom-img" src="Illustration 20261104 2.PNG" style="position: absolute; top: 140px; left: 900px; width: 450px; height: 490px; --zoom: 1.25; z-index: 10;" alt="Photo 1">
+     <img class="zoom-img" src="Illustration 20261104 10.PNG" style="position: absolute; top: 1900px; left: 500px; width: 630px; height: 480px; --zoom: 1.25; z-index: 9;" alt="Photo 2">
+     <img class="zoom-img" src="Illustration-20261104-4.PNG" style="position: absolute; top: 700px; left: 50px; width: 330px; height: 450px; --zoom: 1.25; z-index: 11;" alt="Photo 3">
+     <img class="zoom-img" src="Illustration 20261104 3.PNG" style="position: absolute; top: 250px; left: 100px; width: 350px; height: 430px; --zoom: 1.25; z-index: 12;" alt="Photo 4">
+     <img class="zoom-img" src="Illustration 20261104 5.PNG" style="position: absolute; top: 900px; left: 400px; width: 370px; height: 500px; --zoom: 1.25; z-index: 13;" alt="Photo 5">
+     <img class="zoom-img" src="Illustration 20261104 11.PNG" style="position: absolute; top: 1400px; left: 150px; width: 450px; height: 500px; --zoom: 1.25; z-index: 14;" alt="Photo 6">
+     <img class="zoom-img" src="Illustration 20261104 9.PNG" style="position: absolute; top: 450px; left: 550px; width: 250px; height: 350px; --zoom: 1.25; z-index: 15;" alt="Photo 7">
+     <img class="zoom-img" src="Illustration 20261104 8.PNG" style="position: absolute; top: 800px; left: 950px; width: 300px; height: 450px; --zoom: 1.25; z-index: 16;" alt="Photo 8">
+     <img class="zoom-img" src="Illustration 20261104 6.PNG" style="position: absolute; top: 1300px; left: 700px; width: 750px; height: 450px; --zoom: 1.25; z-index: 17;" alt="Photo 9">
      
 
+     <!-- Paired Image Rows (Positioned absolutely so you can custom-control their top position independently) -->
+     <div class="image-row" style="position: absolute; top: 2850px; left: 0; right: 0;">
+       <img class="zoom-img" src="Illustration 20261040.PNG" alt="Photo 1">
+       <img class="zoom-img" src="Illustration 20261041.PNG" alt="Photo 2">
+     </div>
+
+     <div class="image-row" style="position: absolute; top: 3400px; left: 0; right: 0;">
+       <img class="zoom-img" src="Illustration 20261043.PNG" alt="Photo 3">
+       <img class="zoom-img" src="Illustration 20261042.PNG" alt="Photo 4">
+     </div>
+
+     <div class="image-row" style="position: absolute; top: 4000px; left: 0; right: 0;">
+       <img class="zoom-img" src="Illustration 20261045.PNG" alt="Photo 5">
+       <img class="zoom-img" src="Illustration 20261044.PNG" alt="Photo 6">
+     </div>
+
+     <div class="image-row" style="position: absolute; top: 4800px; left: 0; right: 0;">
+       <img class="zoom-img" src="Illustration 20261105 2.PNG" alt="Photo 5">
+       <img class="zoom-img" src="Illustration 20261105.PNG" alt="Photo 6">
+     </div>
+
+     <div style="position: absolute; top: 2200px; left: 150px; width: 450px; z-index: 18;">
+    
+  <div class="text-frame-wrapper-special" id="note-nintyone">
+        <img src="Illustration 20261046.PNG" alt="Paper Note" class="base-paper-img">
+        <div class="paper-text-special-content persistent-text" data-note-id="note-one">The process of creating the debate posters surprisingly took two attempts. I only prepared the backup ideas just in case my first concept wasn't approved, but luckily, I was able to go with my original idea. I also have a particular interest in playing around with colours, so since the two posters needed to be opposites but still feel connected, I thought using complementary colours would work nicely. I decided to use yellow and blue because yellow can represent happiness, excitement, and a positive feeling, while blue gives off a more sad and stressful feeling. I wanted the colours to help communicate the difference between the two choices even before people started looking at the details.
+If you look more closely at the "Study What Pays You" poster, you can spot a trophy and scattered papers. I also made the handwriting look more messy and unorganized to show how stress slowly starts to take over. On the other hand, "Study What You Love" is mostly filled with artwork and creative elements. It may look simple compared to the other poster, but I wanted it to represent something that feels more personal and fulfilling, rather than just focusing on achievements or rewards.
+Another thing I experimented with while sketching was using body language instead of relying too much on facial expressions. Since I've recently been learning about body language in art, I thought this would be a fun opportunity to try it out and see how much emotion I could express through different poses. It was also interesting to see how small changes in posture could make a character feel completely different. Overall, I enjoyed experimenting with the colours, details, and body language to make both posters feel different while still connecting them as one debate.
+
+</div>
+    </div>
+
+</div>
+
    </main>
+
+   
 
    <script>
      const menuContainer = document.querySelector('.menu-dropdown-container');

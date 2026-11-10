@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Drawing Techniques and Process</title>
+    <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="top-header">
+    <div class="menu-dropdown-container">
+      <button class="menu-btn"><span>&#9776;</span> Menu</button>
+      <div class="dropdown-content">
+        <a href="../index.html" class="main-link">Home page</a>
+        <a href="../Profile/index.html" class="main-link">Profile</a>
+        <a href="../Visual Journal/index.html" class="main-link">Visual Journal</a>
+
+        <div class="has-submenu">
+          <a href="index.html" class="main-link">Drawing techniques and process &raquo;</a>
+          <div class="submenu-content">
+            <a href="year1.html">&bull; Year 1</a>
+            <a href="year2.html">&bull; Year 2</a>
+            <a href="year3.html">&bull; Year 3</a>
+          </div>
+        </div>
+
+        <div class="has-submenu">
+          <a href="../Creative Design Thinking/year1.html" class="main-link">Creative Design Thinking &raquo;</a>
+          <div class="submenu-content">
+            <a href="../Creative Design Thinking/year1.html">&bull; Year 1</a>
+            <a href="../Creative Design Thinking/year2.html">&bull; Year 2</a>
+            <a href="../Creative Design Thinking/year3.html">&bull; Year 3</a>
+          </div>
+        </div>
+
+        <div class="has-submenu">
+          <a href="../Introduction to Computer Graphics/index.html" class="main-link">Computer Graphics &raquo;</a>
+          <div class="submenu-content">
+            <a href="../Introduction to Computer Graphics/year1.html">&bull; Year 1</a>
+            <a href="../Introduction to Computer Graphics/year2.html">&bull; Year 2</a>
+            <a href="../Introduction to Computer Graphics/year3.html">&bull; Year 3</a>
+          </div>
+        </div>
+
+        <div class="has-submenu">
+          <a href="../Introduction to Visual Communication/index.html" class="main-link">Visual Communication &raquo;</a>
+          <div class="submenu-content">
+            <a href="../Introduction to Visual Communication/year1.html">&bull; Year 1</a>
+            <a href="../Introduction to Visual Communication/year2.html">&bull; Year 2</a>
+            <a href="../Introduction to Visual Communication/year3.html">&bull; Year 3</a>
+          </div>
+        </div>
+
+        <div class="has-submenu">
+          <a href="../English for the Arts/index.html" class="main-link">English for Arts &raquo;</a>
+          <div class="submenu-content">
+            <a href="../English for the Arts/year1.html">&bull; Year 1</a>
+            <a href="../English for the Arts/year2.html">&bull; Year 2</a>
+            <a href="../English for the Arts/year3.html">&bull; Year 3</a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <nav class="year-nav">
+      <div class="year-dropdown-parent">
+        <a href="year1.html" class="tab-btn">Year 1</a>
+        <div class="sub-dropdown-content">
+          <a href="introduction and basic drawings.html">&bull; Introduction and basic drawings</a>
+        </div>
+      </div>
+
+      <div class="year-dropdown-parent">
+        <a href="year2.html" class="tab-btn">Year 2</a>
+        <div class="sub-dropdown-content">
+          <a href="year2-project1.html">&bull; Project 1</a>
+        </div>
+      </div>
+
+      <div class="year-dropdown-parent">
+        <a href="year3.html" class="tab-btn">Year 3</a>
+        <div class="sub-dropdown-content">
+          <a href="year3-project1.html">&bull; Project 1</a>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <main class="page-content">
+    <h1>Creative Design Thinking Hub</h1>
+    <p>Welcome! Choose a year tab above or open the menu to explore.</p>
+  </main>
+    
+  <script>
+    const menuContainer = document.querySelector('.menu-dropdown-container');
+    const menuBtn = document.querySelector('.menu-btn');
+    if (menuBtn && menuContainer) {
+      menuBtn.addEventListener('click', (e) => { e.stopPropagation(); menuContainer.classList.toggle('open'); });
+      menuContainer.addEventListener('click', (e) => { e.stopPropagation(); });
+      window.addEventListener('click', () => { menuContainer.classList.remove('open'); });
+    }
+  </script>
+</body>
+</html>
