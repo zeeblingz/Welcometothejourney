@@ -15,7 +15,7 @@ body {
   display: flex;
   align-items: center;
   gap: 20px;
-  background: #c8743d;
+  background: #db7836;
   padding: 12px 24px;
   position: fixed;
   top: 0;
@@ -95,6 +95,21 @@ body {
   overflow-y: auto;
 }
 
+.paper-text-content, 
+.paper-text-special-content,
+.paper-text-content *, 
+.paper-text-special-content * {
+    font-family: "walter turncoat", sans-serif !important;
+    font-size: 16px;
+    color: #564646;
+}
+
+[contenteditable="true"] {
+    outline: none;
+    white-space: pre-wrap;
+    word-break: break-word;
+}
+
 #note-one {
   top: 1020px;
   left: 950px;
@@ -126,11 +141,30 @@ body {
   transform: rotate(0deg);
 }
 
-/* --- BACKGROUND IMAGE (Illustration 15) --- */
+.text-frame-wrapper-special {
+  position: absolute; 
+  width: 450px;
+}
+
+.paper-text-special-content {
+  position: absolute;
+  top: 40px;
+  left: 35px;
+  width: 650px;
+  height: 400px;
+  font-family: "walter turncoat", sans-serif;
+  font-size: 16px;
+  color: #564646;
+  line-height: 1.5;
+  overflow-y: auto;
+}
+
+/* --- BACKGROUND IMAGE --- */
 .kawkaw {
   width: 100%;
   height: 100%;
   top: 100%;
+  align-content: center;
 }
 
 .kawkaw img {
@@ -141,68 +175,198 @@ body {
   position: absolute;
 }
 
-/* --- PHOTO UPLOAD FRAMES (Illustration 17) --- */
+/* --- PHOTO UPLOAD FRAMES (AUTO / DEFAULT SIZES) --- */
 .frame-wrapper {
   position: absolute;
-  width: 290px;
+  width: 250px;
+  height: 250px;
 }
 
 #frame-one {
   left: 590px;
-  width: 250px;
-  height: 250px;
   top: 400px;
+  transform: rotate(13deg);
 }
 
 #frame-two {
   left: 50px;
-  width: 250px;
-  height: 250px;
   top: 600px;
+  transform: rotate(13deg);
+}
+
+#frame-three {
+  left: 40px;
+  top: 1890px;
+  transform: rotate(13deg);
+}
+
+#frame-four {
+  left: 470px;
+  top: 1490px;
+  transform: rotate(-30deg);
+}
+
+#frame-five {
+  left: 40px;
+  top: 2900px;
+  transform: rotate(13deg);
+}
+
+#frame-six {
+  left: 500px;
+  top: 2550px;
+  transform: rotate(-30deg);
+}
+
+#frame-seven {
+  left: 500px;
+  top: 2550px;
+  transform: rotate(-30deg);
+}
+
+#frame-eight {
+  left: 500px;
+  top: 2550px;
+  transform: rotate(-30deg);
+}
+
+#frame-nine {
+  left: 500px;
+  top: 2550px;
+  transform: rotate(-30deg);
+}
+
+#frame-ten {
+  left: 500px;
+  top: 2550px;
+  transform: rotate(-30deg);
+}
+
+#frame-eleven {
+  left: 500px;
+  top: 2550px;
+  transform: rotate(-30deg);
+}
+
+#frame-twelve {
+  left: 500px;
+  top: 2550px;
+  transform: rotate(-30deg);
+}
+
+#frame-thirteen {
+  left: 500px;
+  top: 2550px;
+  transform: rotate(-30deg);
+}
+
+#frame-fourteen {
+  left: 500px;
+  top: 2550px;
+  transform: rotate(-30deg);
+}
+
+#frame-fifteen {
+  left: 500px;
+  top: 2550px;
+  transform: rotate(-30deg);
+}
+
+#frame-sixteen {
+  left: 500px;
+  top: 2550px;
+  transform: rotate(-30deg);
+}
+
+#frame-seventeen {
+  left: 500px;
+  top: 2550px;
+  transform: rotate(-30deg);
 }
 
 .base-frame-img {
+  position: absolute;
+  top: 0;
+  left: 0;
   width: 100%;
-  display: block;
+  height: 100%;
+  object-fit: fill; 
   pointer-events: none;
+  z-index: 1; /* FIXED: Sits behind the photo target so uploaded images show up */
 }
 
-.photo-target-one {
+/* Default Auto Mode Photo Target Window */
+.photo-target {
   position: absolute;
-  top: 17px;
-  left: 16px;
-  width: 218px;
-  height: 234px;
+  top: 13px;    
+  left: 16px;   
+  width: 218px; 
+  height: 180px;
   overflow: hidden;
   cursor: pointer;
   display: flex;
   align-items: center;
   justify-content: center;
-  background: rgba(0, 0, 0, 0.05);
-  user-select: none;
-}
-
-.photo-target-two {
-  position: absolute;
-  top: 20px;
-  left: 19px;
-  width: 252px;
-  height: 271px;
-  overflow: hidden;
-  cursor: pointer;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  background: rgba(0, 0, 0, 0.05);
-  user-select: none;
+  z-index: 2; /* FIXED: Sits on top of the frame graphic inside the window */
 }
 
 .uploaded-photo {
-  max-width: 100%;
-  max-height: 100%;
-  width: auto;
-  height: auto;
-  object-fit: contain;
+  width: 100% !important;
+  height: 100% !important;
+  object-fit: cover !important;
+  display: block !important;
+  background-color: #e5e7eb;
+}
+
+.uploaded-photo[src=""] {
+  display: none !important;
+}
+
+/* --- LANDSCAPE MODE SIZES --- */
+.frame-wrapper.mode-landscape {
+  width: 400px !important;   
+  height: 250px !important;  
+}
+
+.frame-wrapper.mode-landscape .photo-target {
+  top: 13px !important;
+  left: 25px !important;
+  width: 350px !important;  
+  height: 179px !important;
+}
+
+/* --- PORTRAIT MODE SIZES --- */
+.frame-wrapper.mode-portrait {
+  width: 250px !important;   
+  height: 380px !important;  
+}
+
+.frame-wrapper.mode-portrait .photo-target {
+  top: 19px !important;
+  left: 16px !important;
+  width: 218px !important;
+  height: 300px !important; 
+}
+
+/* --- MINI MODE BUTTON --- */
+.frame-mode-btn {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  background: rgba(0, 0, 0, 0.7);
+  color: #fff;
+  border: none;
+  border-radius: 4px;
+  padding: 4px 8px;
+  font-size: 11px;
+  font-weight: bold;
+  cursor: pointer;
+  z-index: 10;
+  transition: background 0.2s;
+}
+
+.frame-mode-btn:hover {
+  background: #2563eb;
 }
 
 .file-input-hidden {
