@@ -20,109 +20,93 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
-  // --- 2. YEAR TAB SLIDER NAVIGATION ---
-  const tabButtons = document.querySelectorAll('.tab-btn');
-  const sliderTrack = document.querySelector('.slider-track');
+  // --- 2. FOLDER REVEAL BUTTONS (SLIDE LATER FOLDERS DOWN) ---
+  const addFolderBtn = document.getElementById('add-folder-btn');
+  const stackContainer = document.querySelector('.stack-container');
 
-  if (tabButtons && sliderTrack) {
-    tabButtons.forEach((button, index) => {
-      button.addEventListener('click', () => {
-        tabButtons.forEach((btn) => btn.classList.remove('active'));
-        button.classList.add('active');
-        const offset = index * -100;
-        sliderTrack.style.transform = `translateX(${offset}vw)`;
-      });
-    });
-  }
+  // Alternating (selang-seling) folder images
+  const YELLOW_FOLDER_SRC = 'Illustration 20261126.PNG';
+  const PINK_FOLDER_SRC = 'Illustration 20261125.PNG';
+  const NOTE_IMG_SRC = 'Illustration 20261022 16.PNG';
 
-  // --- 3. FOLDER REVEAL BUTTONS (SLIDE COVERING FOLDERS DOWN) ---
-  const revealButtons = document.querySelectorAll('.reveal-btn');
-  const folderCards = Array.from(document.querySelectorAll('.folder-card'));
   const getZ = (el) => parseFloat(getComputedStyle(el).zIndex) || 0;
 
-  revealButtons.forEach((btn) => {
-    const originalLabel = btn.textContent;
-
-    btn.addEventListener('click', (e) => {
-      e.preventDefault();
-      e.stopPropagation();
-
-      const parentCard = btn.closest('.folder-card');
-      if (!parentCard) return;
-
-      const parentZ = getZ(parentCard);
-      const coveringCards = folderCards.filter(
-        (card) => card !== parentCard && getZ(card) > parentZ
-      );
-
-      if (!coveringCards.length) return;
-
-      const isAlreadyRevealed = coveringCards.every((c) =>
-        c.classList.contains('slid-down')
-      );
-
-      folderCards.forEach((c) => c.classList.remove('slid-down'));
-      revealButtons.forEach((b) => {
-        if (b.dataset.originalLabel) b.textContent = b.dataset.originalLabel;
-      });
-
-      if (!isAlreadyRevealed) {
-        if (!btn.dataset.originalLabel) {
-          btn.dataset.originalLabel = originalLabel;
-        }
-        coveringCards.forEach((c) => c.classList.add('slid-down'));
-        btn.textContent = 'Close';
-      }
-    });
+  document.querySelectorAll('.reveal-btn').forEach((btn) => {
+    if (!btn.dataset.openText) {
+      btn.dataset.openText = btn.textContent.trim();
+    }
   });
 
-  // --- 4. CLOUD SYNC & FETCH SETUP (JSONbin.io) ---
-  const BIN_ID = '6af715b7ac6210605a850c20';
-  const API_KEY = '$2a$10$ZQvRbCZlHXV3wH8D3s70SO1kMHyAX1tyTqYYi5w/xJWR2qjvpNdt.';
-  const API_URL = `https://api.jsonbin.io/v3/b/${BIN_ID}`;
+  document.addEventListener('click', (e) => {
+    const btn = e.target.closest('.reveal-btn');
+    if (!btn) return;
 
-  const textElements = document.querySelectorAll('.persistent-text');
-  const wrappers = document.querySelectorAll('.frame-wrapper');
+    const card = btn.closest('.folder-card');
+    if (!card) return;
+
+    if (!btn.dataset.openText) {
+      btn.dataset.openText = btn.textContent.trim();
+    }
+
+    const allCards = Array.from(document.querySelectorAll('.folder-card'));
+    const allBtns = Array.from(document.querySelectorAll('.reveal-btn'));
+    const cardIndex = allCards.indexOf(card);
+    const currentZ = getZ(card);
+
+    // All folders after this one in the stack (e.g. Folder 2 -> Folder 3, 4, ...; Folder 3 -> Folder 4, 5, ...)
+    let laterCards = allCards.filter(
+      (other, idx) => idx > cardIndex && getZ(other) >= currentZ
+    );
+
+    // Fallback if this is already the last folder in the stack
+    if (laterCards.length === 0) {
+      laterCards = [card];
+    }
+
+    const alreadyOpen = laterCards.every((c) => c.classList.contains('slid-down'));
+
+    allCards.forEach((c) => c.classList.remove('slid-down'));
+    allBtns.forEach((b) => {
+      if (b.dataset.openText) b.textContent = b.dataset.openText;
+    });
+
+    if (!alreadyOpen) {
+      laterCards.forEach((c) => c.classList.add('slid-down'));
+      btn.textContent = btn.dataset.activeLabel || 'Close';
+    }
+  });
+
+  // --- 3. CLOUD SYNC & FETCH SETUP (JSONbin.io) ---
+  const BIN_ID = '6b0fa66f75de94618d3c913c';
+  const API_KEY = '$2a$10$ZQvRbCZlHXV3wH8D3s70SO1kMHyAX1tyTqYYi5w/xJWR2qjvpNdt.';
+  const API_URL = `https://api.jsonbin.io/v3/b/6b0fa66f75de94618d3c913c`;
+
+  const extraFoldersStorageKey = `portfolio_extra_folders_${pagePath}`;
   const editBtn = document.getElementById('edit-toggle-btn');
   const saveBtn = document.getElementById('save-cloud-btn');
 
   let isEditing = false;
+  let cloudCache = {};
 
-  fetch(API_URL, {
-    headers: { 'X-Master-Key': API_KEY },
-  })
-    .then((response) => response.json())
-    .then((data) => {
-      const cloudData = data.record || {};
+  const getTextElements = () => document.querySelectorAll('.persistent-text');
 
-      textElements.forEach((el) => {
-        const noteId = el.getAttribute('data-note-id');
-        if (cloudData[noteId] !== undefined) {
-          if (el.tagName === 'TEXTAREA' || el.tagName === 'INPUT') {
-            el.value = cloudData[noteId];
-          } else {
-            el.innerHTML = cloudData[noteId];
-          }
-        }
-      });
+  const syncEditStateOnElement = (el) => {
+    if (!el) return;
+    if (isEditing) {
+      el.setAttribute('contenteditable', 'true');
+      el.style.border = '2px dashed #2563eb';
+      el.style.padding = '4px';
+    } else {
+      el.setAttribute('contenteditable', 'false');
+      el.style.border = 'none';
+      el.style.padding = '0';
+    }
+  };
 
-      wrappers.forEach((wrapper, index) => {
-        const frameId = wrapper.id || `frame_${index}`;
-        const photoKey = `photo_${pagePath}_${frameId}`;
-        const photo = wrapper.querySelector('.uploaded-photo');
-        const prompt = wrapper.querySelector('.upload-prompt');
+  const bindFrameWrapper = (wrapper, fallbackIndex) => {
+    if (!wrapper || wrapper.dataset.frameBound === 'true') return;
+    wrapper.dataset.frameBound = 'true';
 
-        if (cloudData[photoKey] && photo) {
-          photo.src = cloudData[photoKey];
-          photo.style.display = 'block';
-          if (prompt) prompt.style.display = 'none';
-        }
-      });
-    })
-    .catch((err) => console.error('Error loading cloud data:', err));
-
-  // --- 5. PHOTO UPLOAD FRAMES & MODE SWITCHING ---
-  wrappers.forEach((wrapper, index) => {
     const target = wrapper.querySelector('.photo-target');
     const uploader = wrapper.querySelector('.file-uploader');
     const photo = wrapper.querySelector('.uploaded-photo');
@@ -137,8 +121,17 @@ document.addEventListener('DOMContentLoaded', () => {
       wrapper.appendChild(modeBtn);
     }
 
-    const frameId = wrapper.id || `frame_${index}`;
+    const frameId = wrapper.id || `frame_${fallbackIndex}`;
     const modeStorageKey = `portfolio_mode_${pagePath}_frame_${frameId}`;
+    const photoKey =
+      wrapper.getAttribute('data-photo-key') || `photo_${pagePath}_${frameId}`;
+    wrapper.setAttribute('data-photo-key', photoKey);
+
+    if (cloudCache[photoKey] && photo) {
+      photo.src = cloudCache[photoKey];
+      photo.style.display = 'block';
+      if (prompt) prompt.style.display = 'none';
+    }
 
     const applyMode = (mode) => {
       wrapper.classList.remove('mode-landscape', 'mode-portrait');
@@ -234,22 +227,248 @@ document.addEventListener('DOMContentLoaded', () => {
         event.target.value = '';
       });
     }
+  };
+
+  document.querySelectorAll('.frame-wrapper').forEach((wrapper, index) => {
+    bindFrameWrapper(wrapper, index);
   });
 
-  // --- 6. TOGGLE EDIT MODE ---
+  const buildFolderFrame = (frameId, slotClass) => {
+    const frameDiv = document.createElement('div');
+    frameDiv.className = `frame-wrapper folder-frame ${slotClass}`;
+    frameDiv.id = frameId;
+    frameDiv.setAttribute('data-photo-key', `photo_${pagePath}_${frameId}`);
+
+    const modeBtn = document.createElement('button');
+    modeBtn.className = 'frame-mode-btn';
+    modeBtn.type = 'button';
+    modeBtn.textContent = 'Mode: Auto';
+
+    const fileInput = document.createElement('input');
+    fileInput.type = 'file';
+    fileInput.accept = 'image/*';
+    fileInput.className = 'file-input-hidden file-uploader';
+
+    const photoTarget = document.createElement('div');
+    photoTarget.className = 'photo-target';
+
+    const uploadedPhoto = document.createElement('img');
+    uploadedPhoto.className = 'uploaded-photo';
+    uploadedPhoto.src = '';
+    uploadedPhoto.alt = '';
+    uploadedPhoto.style.display = 'none';
+
+    const uploadPrompt = document.createElement('span');
+    uploadPrompt.className = 'upload-prompt';
+
+    photoTarget.appendChild(uploadedPhoto);
+    photoTarget.appendChild(uploadPrompt);
+
+    const baseFrameImg = document.createElement('img');
+    baseFrameImg.src = 'Illustration 20261022 17.PNG';
+    baseFrameImg.alt = 'My custom paper';
+    baseFrameImg.className = 'base-frame-img';
+
+    frameDiv.appendChild(modeBtn);
+    frameDiv.appendChild(fileInput);
+    frameDiv.appendChild(photoTarget);
+    frameDiv.appendChild(baseFrameImg);
+
+    return frameDiv;
+  };
+
+  const getSavedExtraFolders = () => {
+    try {
+      const raw = localStorage.getItem(extraFoldersStorageKey);
+      const parsed = raw ? JSON.parse(raw) : [];
+      return Array.isArray(parsed) ? parsed : [];
+    } catch (_) {
+      return [];
+    }
+  };
+
+  const saveExtraFolderRecord = (record) => {
+    const current = getSavedExtraFolders();
+    if (!current.some((item) => item.folderId === record.folderId)) {
+      current.push(record);
+      localStorage.setItem(extraFoldersStorageKey, JSON.stringify(current));
+    }
+  };
+
+  let extraCount = 0;
+
+  const createExtraFolderCard = (config) => {
+    if (!stackContainer) return null;
+
+    const seq = config.seq;
+    const orderIndex = config.orderIndex;
+    const folderNumber = String(orderIndex).padStart(2, '0');
+    const folderId = config.folderId;
+    const noteId = config.noteId;
+    const isYellow = orderIndex % 2 === 1;
+    const folderSrc = config.folderSrc || (isYellow ? YELLOW_FOLDER_SRC : PINK_FOLDER_SRC);
+
+    const existingCards = Array.from(document.querySelectorAll('.folder-card'));
+    const lastCard = existingCards[existingCards.length - 1];
+    const lastTop = lastCard ? parseFloat(lastCard.style.top) || 790 : 790;
+    const lastLeft = lastCard ? parseFloat(lastCard.style.left) || -35 : -35;
+    const maxZ = existingCards.reduce((acc, c) => Math.max(acc, getZ(c)), 80);
+
+    const card = document.createElement('div');
+    card.className = 'folder-card custom-folder-card';
+    card.id = folderId;
+    card.style.top = `${lastTop + 110}px`;
+    card.style.left = `${lastLeft + (orderIndex % 2 === 1 ? -4 : 4)}px`;
+    card.style.zIndex = `${maxZ + 10}`;
+
+    const bgImg = document.createElement('img');
+    bgImg.src = folderSrc;
+    bgImg.alt = `Folder ${folderNumber}`;
+    bgImg.className = `folder-bg-img ${isYellow ? 'folder-bg-1' : 'folder-bg-2'}`;
+
+    const revealBtn = document.createElement('button');
+    revealBtn.type = 'button';
+    revealBtn.className = 'reveal-btn';
+    revealBtn.textContent = `Folder ${folderNumber}`;
+    revealBtn.dataset.openText = `Folder ${folderNumber}`;
+    revealBtn.dataset.activeLabel = `Close Folder ${folderNumber}`;
+    revealBtn.style.top = '17px';
+    revealBtn.style.left = '100px';
+
+    const framesLayer = document.createElement('div');
+    framesLayer.className = 'folder-frames-layer';
+
+    const frameA = buildFolderFrame(`${folderId}-a`, 'folder-frame-a');
+    const frameB = buildFolderFrame(`${folderId}-b`, 'folder-frame-b');
+    const frameC = buildFolderFrame(`${folderId}-c`, 'folder-frame-c');
+
+    const noteWrapper = document.createElement('div');
+    noteWrapper.className = 'folder-note-wrapper';
+    noteWrapper.id = noteId;
+
+    const noteImg = document.createElement('img');
+    noteImg.src = NOTE_IMG_SRC;
+    noteImg.alt = `Folder ${folderNumber} Note`;
+    noteImg.className = 'folder-note-img';
+
+    const noteText = document.createElement('div');
+    noteText.className = 'folder-note-text persistent-text';
+    noteText.setAttribute('data-note-id', noteId);
+    noteText.textContent = `Type your text here for folder ${folderNumber}...`;
+
+    if (cloudCache[noteId] !== undefined) {
+      noteText.innerHTML = cloudCache[noteId];
+    }
+    syncEditStateOnElement(noteText);
+
+    noteWrapper.appendChild(noteImg);
+    noteWrapper.appendChild(noteText);
+
+    framesLayer.appendChild(frameA);
+    framesLayer.appendChild(frameB);
+    framesLayer.appendChild(frameC);
+    framesLayer.appendChild(noteWrapper);
+
+    card.appendChild(bgImg);
+    card.appendChild(revealBtn);
+    card.appendChild(framesLayer);
+
+    stackContainer.appendChild(card);
+
+    bindFrameWrapper(frameA, orderIndex * 10 + 1);
+    bindFrameWrapper(frameB, orderIndex * 10 + 2);
+    bindFrameWrapper(frameC, orderIndex * 10 + 3);
+
+    return card;
+  };
+
+  const savedExtras = getSavedExtraFolders();
+  savedExtras.forEach((item) => {
+    if (typeof item.seq === 'number' && item.seq > extraCount) {
+      extraCount = item.seq;
+    }
+    createExtraFolderCard(item);
+  });
+
+  if (addFolderBtn && stackContainer) {
+    addFolderBtn.addEventListener('click', (e) => {
+      e.preventDefault();
+      e.stopPropagation();
+
+      extraCount += 1;
+      const existingCards = document.querySelectorAll('.folder-card');
+      const orderIndex = existingCards.length + 1;
+      const isYellow = orderIndex % 2 === 1;
+      const folderSrc = isYellow ? YELLOW_FOLDER_SRC : PINK_FOLDER_SRC;
+      const folderId = `extra-folder-${extraCount}`;
+      const noteId = `extra-folder-note-${extraCount}`;
+
+      const record = {
+        seq: extraCount,
+        orderIndex,
+        folderId,
+        noteId,
+        folderSrc,
+      };
+
+      createExtraFolderCard(record);
+      saveExtraFolderRecord(record);
+    });
+  }
+
+  fetch(API_URL, {
+    headers: { 'X-Master-Key': API_KEY },
+  })
+    .then((response) => response.json())
+    .then((data) => {
+      const cloudData = data.record || {};
+      cloudCache = cloudData;
+
+      if (Array.isArray(cloudData[extraFoldersStorageKey])) {
+        cloudData[extraFoldersStorageKey].forEach((item) => {
+          if (!document.getElementById(item.folderId)) {
+            if (typeof item.seq === 'number' && item.seq > extraCount) {
+              extraCount = item.seq;
+            }
+            createExtraFolderCard(item);
+            saveExtraFolderRecord(item);
+          }
+        });
+      }
+
+      getTextElements().forEach((el) => {
+        const noteId = el.getAttribute('data-note-id');
+        if (cloudData[noteId] !== undefined) {
+          if (el.tagName === 'TEXTAREA' || el.tagName === 'INPUT') {
+            el.value = cloudData[noteId];
+          } else {
+            el.innerHTML = cloudData[noteId];
+          }
+        }
+      });
+
+      document.querySelectorAll('.frame-wrapper').forEach((wrapper, index) => {
+        const frameId = wrapper.id || `frame_${index}`;
+        const photoKey =
+          wrapper.getAttribute('data-photo-key') || `photo_${pagePath}_${frameId}`;
+        const photo = wrapper.querySelector('.uploaded-photo');
+        const prompt = wrapper.querySelector('.upload-prompt');
+
+        if (cloudData[photoKey] && photo) {
+          photo.src = cloudData[photoKey];
+          photo.style.display = 'block';
+          if (prompt) prompt.style.display = 'none';
+        }
+      });
+    })
+    .catch((err) => console.error('Error loading cloud data:', err));
+
+  // --- 4. TOGGLE EDIT MODE ---
   if (editBtn) {
     editBtn.addEventListener('click', () => {
       isEditing = !isEditing;
-      textElements.forEach((el) => {
-        if (isEditing) {
-          el.setAttribute('contenteditable', 'true');
-          el.style.border = '2px dashed #2563eb';
-          el.style.padding = '4px';
-        } else {
-          el.setAttribute('contenteditable', 'false');
-          el.style.border = 'none';
-          el.style.padding = '0';
-        }
+      getTextElements().forEach((el) => {
+        syncEditStateOnElement(el);
       });
 
       if (isEditing) {
@@ -264,7 +483,7 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
-  // --- 7. SAVE CHANGES (TEXT + PHOTOS) TO JSONBIN CLOUD ---
+  // --- 5. SAVE CHANGES (TEXT + PHOTOS + EXTRA FOLDERS) TO JSONBIN CLOUD ---
   if (saveBtn) {
     saveBtn.addEventListener('click', () => {
       saveBtn.textContent = 'Saving...';
@@ -276,7 +495,9 @@ document.addEventListener('DOMContentLoaded', () => {
         .then((existingData) => {
           const payload = existingData.record || {};
 
-          textElements.forEach((el) => {
+          payload[extraFoldersStorageKey] = getSavedExtraFolders();
+
+          getTextElements().forEach((el) => {
             const noteId = el.getAttribute('data-note-id');
             payload[noteId] =
               el.tagName === 'TEXTAREA' || el.tagName === 'INPUT'
@@ -284,9 +505,10 @@ document.addEventListener('DOMContentLoaded', () => {
                 : el.innerHTML;
           });
 
-          wrappers.forEach((wrapper, index) => {
+          document.querySelectorAll('.frame-wrapper').forEach((wrapper, index) => {
             const frameId = wrapper.id || `frame_${index}`;
-            const photoKey = `photo_${pagePath}_${frameId}`;
+            const photoKey =
+              wrapper.getAttribute('data-photo-key') || `photo_${pagePath}_${frameId}`;
             const newImg = wrapper.getAttribute('data-new-image');
             if (newImg) {
               payload[photoKey] = newImg;

@@ -3,19 +3,17 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Creative design Thinking</title>
+    <title>Visual Journal - Creative Design Thinking</title>
     <link rel="stylesheet" href="style.css" />
 
     <style>
-      /* Force background color and proper scrolling for this page */
       html, body {
-        background-color: #8bbee5 !important;
+        background-color: #0f4d7c !important;
         min-height: 100vh;
         overflow-y: auto !important;
         overflow-x: hidden;
       }
 
-      /* Title Styling */
       .debate-title {
         color: #fefbfb;
         font-size: 50px;
@@ -38,7 +36,7 @@
 
    <header class="top-header">
     <div class="menu-dropdown-container">
-      <button class="menu-btn"><span>&#9776;</span> Menu</button>
+      <button type="button" class="menu-btn"><span>&#9776;</span> Menu</button>
 
       <div class="dropdown-content">
         <a href="../index.html" class="main-link">Home page</a>
@@ -91,26 +89,374 @@
         </div>
       </div>
     </div>
-
-  
    </header>
 
-   <main class="page-content" style="position: relative; min-height: 3500px; padding-top: 65px;">
+   <main class="page-content" style="position: relative; min-height: 4200px; padding-top: 65px;">
 
     <h1 class="debate-title"></h1>
 
+    <button type="button" id="add-folder-btn" class="add-folder-btn" aria-label="Add folder">+</button>
+
     <div class="stack-container">
+      <!-- Folder 1 -->
       <div class="folder-card card-1">
-        <button type="button" class="reveal-btn reveal-btn-1">Open Folder 01</button>
+        <img src="Illustration 20261126.PNG" alt="Folder 01" class="folder-bg-img folder-bg-1">
+        <button type="button" class="reveal-btn reveal-btn-1" data-active-label="Close Folder 01">Open Folder 01</button>
+        <div class="folder-frames-layer">
+          <div class="frame-wrapper folder-frame folder-frame-a" id="f1-a">
+            <button class="frame-mode-btn" type="button">Mode: Auto</button>
+            <input type="file" accept="image/*" class="file-input-hidden file-uploader">
+            <div class="photo-target">
+              <img class="uploaded-photo" src="" alt="" style="display: none;">
+              <span class="upload-prompt"></span>
+            </div>
+            <img src="Illustration 20261022 17.PNG" alt="My custom paper" class="base-frame-img">
+          </div>
+          <div class="frame-wrapper folder-frame folder-frame-b" id="f1-b">
+            <button class="frame-mode-btn" type="button">Mode: Auto</button>
+            <input type="file" accept="image/*" class="file-input-hidden file-uploader">
+            <div class="photo-target">
+              <img class="uploaded-photo" src="" alt="" style="display: none;">
+              <span class="upload-prompt"></span>
+            </div>
+            <img src="Illustration 20261022 17.PNG" alt="My custom paper" class="base-frame-img">
+          </div>
+          <div class="frame-wrapper folder-frame folder-frame-c" id="f1-c">
+            <button class="frame-mode-btn" type="button">Mode: Auto</button>
+            <input type="file" accept="image/*" class="file-input-hidden file-uploader">
+            <div class="photo-target">
+              <img class="uploaded-photo" src="" alt="" style="display: none;">
+              <span class="upload-prompt"></span>
+            </div>
+            <img src="Illustration 20261022 17.PNG" alt="My custom paper" class="base-frame-img">
+          </div>
+          <div class="folder-note-wrapper folder-note-1" id="folder-note-1">
+            <img src="Illustration 20261022 16.PNG" alt="Folder 01 Note" class="folder-note-img">
+            <div class="folder-note-text persistent-text" data-note-id="folder-note-1">Type your text here for folder 01...</div>
+          </div>
+
+          <!-- CUSTOM ELEMENTS FOR FOLDER 01 -->
+          <div class="folder-custom-layer folder-custom-1" id="folder-custom-1">
+
+          </div>
+        </div>
       </div>
 
+      <!-- Folder 2 -->
       <div class="folder-card card-2">
-        <button type="button" class="reveal-btn reveal-btn-2">Open Folder 02</button>
+        <img src="Illustration 20261125.PNG" alt="Folder 02" class="folder-bg-img folder-bg-2">
+        <button type="button" class="reveal-btn reveal-btn-2" data-active-label="Close Folder 02">Open Folder 02</button>
+        <div class="folder-frames-layer">
+          <div class="frame-wrapper folder-frame folder-frame-a" id="f2-a">
+            <button class="frame-mode-btn" type="button">Mode: Auto</button>
+            <input type="file" accept="image/*" class="file-input-hidden file-uploader">
+            <div class="photo-target">
+              <img class="uploaded-photo" src="" alt="" style="display: none;">
+              <span class="upload-prompt"></span>
+            </div>
+            <img src="Illustration 20261022 17.PNG" alt="My custom paper" class="base-frame-img">
+          </div>
+          <div class="frame-wrapper folder-frame folder-frame-b" id="f2-b">
+            <button class="frame-mode-btn" type="button">Mode: Auto</button>
+            <input type="file" accept="image/*" class="file-input-hidden file-uploader">
+            <div class="photo-target">
+              <img class="uploaded-photo" src="" alt="" style="display: none;">
+              <span class="upload-prompt"></span>
+            </div>
+            <img src="Illustration 20261022 17.PNG" alt="My custom paper" class="base-frame-img">
+          </div>
+          <div class="frame-wrapper folder-frame folder-frame-c" id="f2-c">
+            <button class="frame-mode-btn" type="button">Mode: Auto</button>
+            <input type="file" accept="image/*" class="file-input-hidden file-uploader">
+            <div class="photo-target">
+              <img class="uploaded-photo" src="" alt="" style="display: none;">
+              <span class="upload-prompt"></span>
+            </div>
+            <img src="Illustration 20261022 17.PNG" alt="My custom paper" class="base-frame-img">
+          </div>
+          <div class="folder-note-wrapper folder-note-2" id="folder-note-2">
+            <img src="Illustration 20261022 16.PNG" alt="Folder 02 Note" class="folder-note-img">
+            <div class="folder-note-text persistent-text" data-note-id="folder-note-2">Type your text here for folder 02...</div>
+          </div>
+
+          <!-- CUSTOM ELEMENTS FOR FOLDER 02 -->
+          <div class="folder-custom-layer folder-custom-2" id="folder-custom-2">
+
+          </div>
+        </div>
       </div>
 
+      <!-- Folder 3 -->
       <div class="folder-card card-3">
-        <button type="button" class="reveal-btn reveal-btn-3">Folder 03</button>
+        <img src="Illustration 20261126.PNG" alt="Folder 03" class="folder-bg-img folder-bg-3">
+        <button type="button" class="reveal-btn reveal-btn-3" data-active-label="Close Folder 03">Folder 03</button>
+        <div class="folder-frames-layer">
+          <div class="frame-wrapper folder-frame folder-frame-a" id="f3-a">
+            <button class="frame-mode-btn" type="button">Mode: Auto</button>
+            <input type="file" accept="image/*" class="file-input-hidden file-uploader">
+            <div class="photo-target">
+              <img class="uploaded-photo" src="" alt="" style="display: none;">
+              <span class="upload-prompt"></span>
+            </div>
+            <img src="Illustration 20261022 17.PNG" alt="My custom paper" class="base-frame-img">
+          </div>
+          <div class="frame-wrapper folder-frame folder-frame-b" id="f3-b">
+            <button class="frame-mode-btn" type="button">Mode: Auto</button>
+            <input type="file" accept="image/*" class="file-input-hidden file-uploader">
+            <div class="photo-target">
+              <img class="uploaded-photo" src="" alt="" style="display: none;">
+              <span class="upload-prompt"></span>
+            </div>
+            <img src="Illustration 20261022 17.PNG" alt="My custom paper" class="base-frame-img">
+          </div>
+          <div class="frame-wrapper folder-frame folder-frame-c" id="f3-c">
+            <button class="frame-mode-btn" type="button">Mode: Auto</button>
+            <input type="file" accept="image/*" class="file-input-hidden file-uploader">
+            <div class="photo-target">
+              <img class="uploaded-photo" src="" alt="" style="display: none;">
+              <span class="upload-prompt"></span>
+            </div>
+            <img src="Illustration 20261022 17.PNG" alt="My custom paper" class="base-frame-img">
+          </div>
+          <div class="folder-note-wrapper folder-note-3" id="folder-note-3">
+            <img src="Illustration 20261022 16.PNG" alt="Folder 03 Note" class="folder-note-img">
+            <div class="folder-note-text persistent-text" data-note-id="folder-note-3">Type your text here for folder 03...</div>
+          </div>
+
+          <!-- CUSTOM ELEMENTS FOR FOLDER 03 -->
+          <div class="folder-custom-layer folder-custom-3" id="folder-custom-3">
+
+          </div>
+        </div>
       </div>
+
+      <!-- Folder 4 -->
+      <div class="folder-card card-4">
+        <img src="Illustration 20261125.PNG" alt="Folder 04" class="folder-bg-img folder-bg-4">
+        <button type="button" class="reveal-btn reveal-btn-4" data-active-label="Close Folder 04">Folder 04</button>
+        <div class="folder-frames-layer">
+          <div class="frame-wrapper folder-frame folder-frame-a" id="f4-a">
+            <button class="frame-mode-btn" type="button">Mode: Auto</button>
+            <input type="file" accept="image/*" class="file-input-hidden file-uploader">
+            <div class="photo-target">
+              <img class="uploaded-photo" src="" alt="" style="display: none;">
+              <span class="upload-prompt"></span>
+            </div>
+            <img src="Illustration 20261022 17.PNG" alt="My custom paper" class="base-frame-img">
+          </div>
+          <div class="frame-wrapper folder-frame folder-frame-b" id="f4-b">
+            <button class="frame-mode-btn" type="button">Mode: Auto</button>
+            <input type="file" accept="image/*" class="file-input-hidden file-uploader">
+            <div class="photo-target">
+              <img class="uploaded-photo" src="" alt="" style="display: none;">
+              <span class="upload-prompt"></span>
+            </div>
+            <img src="Illustration 20261022 17.PNG" alt="My custom paper" class="base-frame-img">
+          </div>
+          <div class="frame-wrapper folder-frame folder-frame-c" id="f4-c">
+            <button class="frame-mode-btn" type="button">Mode: Auto</button>
+            <input type="file" accept="image/*" class="file-input-hidden file-uploader">
+            <div class="photo-target">
+              <img class="uploaded-photo" src="" alt="" style="display: none;">
+              <span class="upload-prompt"></span>
+            </div>
+            <img src="Illustration 20261022 17.PNG" alt="My custom paper" class="base-frame-img">
+          </div>
+          <div class="folder-note-wrapper folder-note-4" id="folder-note-4">
+            <img src="Illustration 20261022 16.PNG" alt="Folder 04 Note" class="folder-note-img">
+            <div class="folder-note-text persistent-text" data-note-id="folder-note-4">Type your text here for folder 04...</div>
+          </div>
+
+          <!-- CUSTOM ELEMENTS FOR FOLDER 04 -->
+          <div class="folder-custom-layer folder-custom-4" id="folder-custom-4">
+
+          </div>
+        </div>
+      </div>
+
+      <!-- Folder 5 -->
+      <div class="folder-card card-5">
+        <img src="Illustration 20261126.PNG" alt="Folder 05" class="folder-bg-img folder-bg-5">
+        <button type="button" class="reveal-btn reveal-btn-5" data-active-label="Close Folder 05">Folder 05</button>
+        <div class="folder-frames-layer">
+          <div class="frame-wrapper folder-frame folder-frame-a" id="f5-a">
+            <button class="frame-mode-btn" type="button">Mode: Auto</button>
+            <input type="file" accept="image/*" class="file-input-hidden file-uploader">
+            <div class="photo-target">
+              <img class="uploaded-photo" src="" alt="" style="display: none;">
+              <span class="upload-prompt"></span>
+            </div>
+            <img src="Illustration 20261022 17.PNG" alt="My custom paper" class="base-frame-img">
+          </div>
+          <div class="frame-wrapper folder-frame folder-frame-b" id="f5-b">
+            <button class="frame-mode-btn" type="button">Mode: Auto</button>
+            <input type="file" accept="image/*" class="file-input-hidden file-uploader">
+            <div class="photo-target">
+              <img class="uploaded-photo" src="" alt="" style="display: none;">
+              <span class="upload-prompt"></span>
+            </div>
+            <img src="Illustration 20261022 17.PNG" alt="My custom paper" class="base-frame-img">
+          </div>
+          <div class="frame-wrapper folder-frame folder-frame-c" id="f5-c">
+            <button class="frame-mode-btn" type="button">Mode: Auto</button>
+            <input type="file" accept="image/*" class="file-input-hidden file-uploader">
+            <div class="photo-target">
+              <img class="uploaded-photo" src="" alt="" style="display: none;">
+              <span class="upload-prompt"></span>
+            </div>
+            <img src="Illustration 20261022 17.PNG" alt="My custom paper" class="base-frame-img">
+          </div>
+          <div class="folder-note-wrapper folder-note-5" id="folder-note-5">
+            <img src="Illustration 20261022 16.PNG" alt="Folder 05 Note" class="folder-note-img">
+            <div class="folder-note-text persistent-text" data-note-id="folder-note-5">Type your text here for folder 05...</div>
+          </div>
+
+          <!-- CUSTOM ELEMENTS FOR FOLDER 05 -->
+          <div class="folder-custom-layer folder-custom-5" id="folder-custom-5">
+
+          </div>
+        </div>
+      </div>
+
+      <!-- Folder 6 -->
+      <div class="folder-card card-6">
+        <img src="Illustration 20261125.PNG" alt="Folder 06" class="folder-bg-img folder-bg-6">
+        <button type="button" class="reveal-btn reveal-btn-6" data-active-label="Close Folder 06">Folder 06</button>
+        <div class="folder-frames-layer">
+          <div class="frame-wrapper folder-frame folder-frame-a" id="f6-a">
+            <button class="frame-mode-btn" type="button">Mode: Auto</button>
+            <input type="file" accept="image/*" class="file-input-hidden file-uploader">
+            <div class="photo-target">
+              <img class="uploaded-photo" src="" alt="" style="display: none;">
+              <span class="upload-prompt"></span>
+            </div>
+            <img src="Illustration 20261022 17.PNG" alt="My custom paper" class="base-frame-img">
+          </div>
+          <div class="frame-wrapper folder-frame folder-frame-b" id="f6-b">
+            <button class="frame-mode-btn" type="button">Mode: Auto</button>
+            <input type="file" accept="image/*" class="file-input-hidden file-uploader">
+            <div class="photo-target">
+              <img class="uploaded-photo" src="" alt="" style="display: none;">
+              <span class="upload-prompt"></span>
+            </div>
+            <img src="Illustration 20261022 17.PNG" alt="My custom paper" class="base-frame-img">
+          </div>
+          <div class="frame-wrapper folder-frame folder-frame-c" id="f6-c">
+            <button class="frame-mode-btn" type="button">Mode: Auto</button>
+            <input type="file" accept="image/*" class="file-input-hidden file-uploader">
+            <div class="photo-target">
+              <img class="uploaded-photo" src="" alt="" style="display: none;">
+              <span class="upload-prompt"></span>
+            </div>
+            <img src="Illustration 20261022 17.PNG" alt="My custom paper" class="base-frame-img">
+          </div>
+          <div class="folder-note-wrapper folder-note-6" id="folder-note-6">
+            <img src="Illustration 20261022 16.PNG" alt="Folder 06 Note" class="folder-note-img">
+            <div class="folder-note-text persistent-text" data-note-id="folder-note-6">Type your text here for folder 06...</div>
+          </div>
+
+          <!-- CUSTOM ELEMENTS FOR FOLDER 06 -->
+          <div class="folder-custom-layer folder-custom-6" id="folder-custom-6">
+
+          </div>
+        </div>
+      </div>
+
+      <!-- Folder 7 -->
+      <div class="folder-card card-7">
+        <img src="Illustration 20261126.PNG" alt="Folder 07" class="folder-bg-img folder-bg-7">
+        <button type="button" class="reveal-btn reveal-btn-7" data-active-label="Close Folder 07">Folder 07</button>
+        <div class="folder-frames-layer">
+          <div class="frame-wrapper folder-frame folder-frame-a" id="f7-a">
+            <button class="frame-mode-btn" type="button">Mode: Auto</button>
+            <input type="file" accept="image/*" class="file-input-hidden file-uploader">
+            <div class="photo-target">
+              <img class="uploaded-photo" src="" alt="" style="display: none;">
+              <span class="upload-prompt"></span>
+            </div>
+            <img src="Illustration 20261022 17.PNG" alt="My custom paper" class="base-frame-img">
+          </div>
+          <div class="frame-wrapper folder-frame folder-frame-b" id="f7-b">
+            <button class="frame-mode-btn" type="button">Mode: Auto</button>
+            <input type="file" accept="image/*" class="file-input-hidden file-uploader">
+            <div class="photo-target">
+              <img class="uploaded-photo" src="" alt="" style="display: none;">
+              <span class="upload-prompt"></span>
+            </div>
+            <img src="Illustration 20261022 17.PNG" alt="My custom paper" class="base-frame-img">
+          </div>
+          <div class="frame-wrapper folder-frame folder-frame-c" id="f7-c">
+            <button class="frame-mode-btn" type="button">Mode: Auto</button>
+            <input type="file" accept="image/*" class="file-input-hidden file-uploader">
+            <div class="photo-target">
+              <img class="uploaded-photo" src="" alt="" style="display: none;">
+              <span class="upload-prompt"></span>
+            </div>
+            <img src="Illustration 20261022 17.PNG" alt="My custom paper" class="base-frame-img">
+          </div>
+          <div class="folder-note-wrapper folder-note-7" id="folder-note-7">
+            <img src="Illustration 20261022 16.PNG" alt="Folder 07 Note" class="folder-note-img">
+            <div class="folder-note-text persistent-text" data-note-id="folder-note-7">Type your text here for folder 07...</div>
+          </div>
+
+          <!-- CUSTOM ELEMENTS FOR FOLDER 07 -->
+          <div class="folder-custom-layer folder-custom-7" id="folder-custom-7">
+
+          </div>
+        </div>
+      </div>
+
+      <!-- Folder 8 -->
+      <div class="folder-card card-8">
+        <img src="Illustration 20261125.PNG" alt="Folder 08" class="folder-bg-img folder-bg-8">
+        <button type="button" class="reveal-btn reveal-btn-8" data-active-label="Close Folder 08">Folder 08</button>
+        <div class="folder-frames-layer">
+          <div class="frame-wrapper folder-frame folder-frame-a" id="f8-a">
+            <button class="frame-mode-btn" type="button">Mode: Auto</button>
+            <input type="file" accept="image/*" class="file-input-hidden file-uploader">
+            <div class="photo-target">
+              <img class="uploaded-photo" src="" alt="" style="display: none;">
+              <span class="upload-prompt"></span>
+            </div>
+            <img src="Illustration 20261022 17.PNG" alt="My custom paper" class="base-frame-img">
+          </div>
+          <div class="frame-wrapper folder-frame folder-frame-b" id="f8-b">
+            <button class="frame-mode-btn" type="button">Mode: Auto</button>
+            <input type="file" accept="image/*" class="file-input-hidden file-uploader">
+            <div class="photo-target">
+              <img class="uploaded-photo" src="" alt="" style="display: none;">
+              <span class="upload-prompt"></span>
+            </div>
+            <img src="Illustration 20261022 17.PNG" alt="My custom paper" class="base-frame-img">
+          </div>
+          <div class="frame-wrapper folder-frame folder-frame-c" id="f8-c">
+            <button class="frame-mode-btn" type="button">Mode: Auto</button>
+            <input type="file" accept="image/*" class="file-input-hidden file-uploader">
+            <div class="photo-target">
+              <img class="uploaded-photo" src="" alt="" style="display: none;">
+              <span class="upload-prompt"></span>
+            </div>
+            <img src="Illustration 20261022 17.PNG" alt="My custom paper" class="base-frame-img">
+          </div>
+          <div class="folder-note-wrapper folder-note-8" id="folder-note-8">
+            <img src="Illustration 20261022 16.PNG" alt="Folder 08 Note" class="folder-note-img">
+            <div class="folder-note-text persistent-text" data-note-id="folder-note-8">Type your text here for folder 08...</div>
+          </div>
+
+          <!-- CUSTOM ELEMENTS FOR FOLDER 08 -->
+          <div class="folder-custom-layer folder-custom-8" id="folder-custom-8">
+
+          </div>
+        </div>
+      </div>
+
+      <!-- CUSTOM EXTRA FOLDERS SPACE (IF YOU WANT TO HARDCODE EXTRA FOLDERS) -->
+
+    </div>
+
+    <!-- CUSTOM PAGE-LEVEL ELEMENTS SPACE (OUTSIDE FOLDERS) -->
+    <div class="page-custom-layer" id="page-custom-layer">
+
     </div>
 
     <!-- 7 Paper Notes -->
@@ -299,8 +645,8 @@
 
    <!-- Floating Edit Controls Button -->
    <div id="admin-controls" style="position: fixed; bottom: 20px; right: 20px; z-index: 9999; display: flex; gap: 10px;">
-       <button id="edit-toggle-btn" style="background: #eb7b25; color: #fff; border: none; padding: 12px 20px; border-radius: 8px; cursor: pointer; font-weight: bold; box-shadow: 0 4px 12px rgba(0,0,0,0.3);">🔒 Edit Mode: OFF</button>
-       <button id="save-cloud-btn" style="display: none; background: #16a34a; color: #fff; border: none; padding: 12px 20px; border-radius: 8px; cursor: pointer; font-weight: bold; box-shadow: 0 4px 12px rgba(0,0,0,0.3);">💾 Save to Cloud</button>
+       <button id="edit-toggle-btn" type="button" style="background: #eb7b25; color: #fff; border: none; padding: 12px 20px; border-radius: 8px; cursor: pointer; font-weight: bold; box-shadow: 0 4px 12px rgba(0,0,0,0.3);">🔒 Edit Mode: OFF</button>
+       <button id="save-cloud-btn" type="button" style="display: none; background: #16a34a; color: #fff; border: none; padding: 12px 20px; border-radius: 8px; cursor: pointer; font-weight: bold; box-shadow: 0 4px 12px rgba(0,0,0,0.3);">💾 Save to Cloud</button>
    </div>
 
    <script src="script.js"></script>
